@@ -1,0 +1,12 @@
+<section class="toolbar">
+    <app-search-bar (search)="onSearch($event)"></app-search-bar>
+    <app-type-filter (typeSelected)="onTypeSelected($event)"></app-type-filter>
+</section>
+
+<section *ngIf="loading">Carregando...</section>
+<section *ngIf="!loading && visiblePokemons.length === 0">Nenhum Pokémon encontrado.</section>
+
+<section class="grid" *ngIf="!loading">
+    <app-pokemon-card *ngFor="let p of visiblePokemons" [pokemon]="p">
+    </app-pokemon-card>
+</section>

@@ -1,0 +1,82 @@
+/* ...existing code... */
+:host {
+    display: block;
+    padding: 2rem;
+    background: linear-gradient(180deg, #f3f7fb 0%, #ffffff 100%);
+    min-height: 100vh;
+    box-sizing: border-box;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color: #0d274a;
+}
+
+.section-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Toolbar */
+.toolbar {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+/* Ensure embedded components stretch nicely */
+.toolbar app-search-bar,
+.toolbar app-type-filter {
+    flex: 1 1 220px;
+}
+
+/* Grid of cards */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+    align-items: start;
+    justify-items: center;
+}
+
+/* Messages (loading / empty) */
+section[ng-reflect-ng-if] {
+    /* noop, specific rule below */
+}
+
+section.loading,
+section.empty {
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 1rem 1.25rem;
+    background: linear-gradient(135deg, #ffffff, #f7fbff);
+    border: 1px solid rgba(13, 38, 59, 0.06);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(13, 38, 59, 0.06);
+    text-align: center;
+    color: rgba(13, 38, 59, 0.84);
+}
+
+/* Helper classes for template usage */
+.loading {
+    font-weight: 600;
+}
+
+.empty {
+    font-weight: 500;
+    color: rgba(13, 38, 59, 0.6);
+}
+
+/* Responsivo: toolbar vertical em telas pequenas */
+@media (max-width: 600px) {
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .toolbar app-search-bar,
+    .toolbar app-type-filter {
+        flex: none;
+        width: 100%;
+    }
+}

@@ -1,0 +1,75 @@
+/* ...existing code... */
+.card{
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem;
+  gap: 0.6rem;
+  background: linear-gradient(135deg, rgba(255,255,255,0.96), var(--card-bg-end));
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px var(--card-shadow);
+  transition: transform .18s ease, box-shadow .18s ease, filter .12s ease;
+  min-width: 150px;
+  max-width: 220px;
+  text-align: center;
+  user-select: none;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.card img{
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  margin: 0;
+  transition: transform .18s ease, box-shadow .18s ease;
+  -webkit-user-drag: none;
+  background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.7), rgba(255,255,255,0.03) 40%);
+  padding: 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(13,38,59,0.04);
+  box-shadow: 0 8px 22px rgba(13,38,59,0.06);
+}
+
+.card h3{
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--accent);
+  letter-spacing: 0.3px;
+  text-transform: capitalize;
+  font-weight: 700;
+}
+
+/* Hover / active states */
+.card:hover{
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 20px 40px var(--card-shadow-hover);
+  filter: brightness(1.02);
+}
+
+.card:active{
+  transform: translateY(-2px) scale(0.995);
+}
+
+/* Small responsive tweak */
+@media (max-width: 600px){
+  .card{
+    padding: 0.75rem;
+    max-width: 100%;
+  }
+  .card img{
+    width: 88px;
+    height: 88px;
+  }
+  .card h3{
+    font-size: 0.98rem;
+  }
+}
+
+/* Optional subtle focus ring for keyboard users (requires tabindex on the element) */
+.card:focus-visible{
+  outline: 3px solid rgba(13,38,59,0.08);
+  outline-offset: 4px;
+}

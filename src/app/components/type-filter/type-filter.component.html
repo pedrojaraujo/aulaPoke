@@ -1,0 +1,4 @@
+<select #sel (change)="onFilter(sel.value)">
+    <option value="">Todos</option>
+    <option *ngFor="let type of types" [value]="type.name">{{ type.name | titlecase }}</option>
+</select>
